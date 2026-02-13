@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Future Wifuu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+overflow:hidden;
+color:white;
+}
+
+/* Slides */
+.slide{
+position:absolute;
+top:0;
+left:100%;
+height:100vh;
+width:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+transition:0.8s ease;
+}
+
+.active{ left:0; }
+
+.slide1{ background:linear-gradient(45deg,#ff4e8b,#ff9a9e); }
+.slide2{ background:linear-gradient(45deg,#ff758c,#ff7eb3); }
+.slide3{ background:linear-gradient(45deg,#f857a6,#ff5858); }
+.slide4{ background:black; gap:15px; }
+
+h1{ font-size:26px; margin-bottom:10px; }
+p{ font-size:18px; max-width:320px; }
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:white;
+color:#ff4e8b;
+}
+
+#no{
+background:#ff1744;
+color:white;
+position:absolute;
+}
+
+.nextBtn{
+position:absolute;
+bottom:30px;
+background:white;
+color:black;
+}
+
+img{
+width:220px;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin:15px 0;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.ring{
+font-size:70px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* Hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* Fireworks */
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(18);opacity:0;}
+}
+
+.bigLove{
+font-size:32px;
+color:#ff4e8b;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ff4e8b;}
+to{text-shadow:0 0 25px #ff1744;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Slide 1 -->
+<div class="slide slide1 active">
+<h1>Jatin ❤️ pooja ji</h1>
+<p>Will you be my Valentine? 💖</p>
+<button id="yes" onclick="startLove()">Yes 💘</button>
+<button id="no" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide slide2">
+<h1>Our Beautiful Moment 📸</h1>
+<img src="photo1.jpg">
+<p>The day I realized you are my happiness 💕</p>
+<button class="nextBtn" onclick="nextSlide()">Next ➡</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide slide3">
+<h1>My Heart Belongs To You ❤️</h1>
+<img src="photo2.jpg">
+<p>You are my peace, my smile, my everything 💖</p>
+<button class="nextBtn" onclick="nextSlide()">Next ➡</button>
+</div>
+
+<!-- Final Slide -->
+<div class="slide slide4">
+<h1>Life long sath chalna hai hume ❤️</h1>
+<p>Will you be my future wife? 💍</p>
+<div class="ring">💍</div>
+<div class="bigLove">I Love You madam ji🥰 ❤️</div>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll(".slide");
+const music=document.getElementById("bgMusic");
+
+/* Start Love (Music + Slide Move) */
+function startLove(){
+music.play();
+nextSlide();
+}
+
+/* Slide Change */
+function nextSlide(){
+slides[current].classList.remove("active");
+current++;
+if(current<slides.length){
+slides[current].classList.add("active");
+if(current==3){
+startFireworks();
+}
+}
+}
+
+/* Safe No Button (Only Inside First Slide) */
+function moveNo(){
+var btn=document.getElementById("no");
+var slide=document.querySelector(".slide1");
+
+var maxX=slide.clientWidth - btn.offsetWidth;
+var maxY=slide.clientHeight - btn.offsetHeight;
+
+btn.style.left=Math.random()*maxX+"px";
+btn.style.top=Math.random()*maxY+"px";
+}
+
+/* Floating Hearts */
+setInterval(function(){
+var heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+},600);
+
+/* Fireworks */
+function startFireworks(){
+setInterval(function(){
+var fire=document.createElement("div");
+fire.className="firework";
+fire.style.left=Math.random()*100+"vw";
+fire.style.top=Math.random()*80+"vh";
+fire.style.background="hsl("+Math.random()*360+",100%,50%)";
+document.body.appendChild(fire);
+setTimeout(()=>{fire.remove();},1000);
+},300);
+}
+</script>
+
+</body>
+</html>
